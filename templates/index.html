@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR & URL Safety Scanner</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="bg-video">
+        <source src="static/7020018_Particle_Dot_1920x1080.mp4" type="video/mp4">
+    </video>
+
+    <div class="app-container">
+        <h1>QR & URL Safety Scanner</h1>
+
+        <div class="card">
+            <h2>Check URL</h2>
+            <div class="input-group">
+                <input type="text" id="url-input" placeholder="Enter URL here">
+                <button onclick="checkURL()">Check URL</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Scan QR Code</h2>
+            <div class="input-group">
+                <input type="file" id="qr-file" accept="image/*">
+                <button onclick="scanQR()">Scan QR</button>
+            </div>
+        </div>
+
+        <div class="result-container">
+            <p id="result">Results will appear here.</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

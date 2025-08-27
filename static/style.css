@@ -1,0 +1,116 @@
+/* Background Video */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1; /* Keeps video behind everything */
+    filter: brightness(0.6); /* Darkens video for readability */
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    text-align: center;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  /* centers vertically */
+    height: 100vh;  
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 1;
+    margin-top: 150px;
+}
+
+/* Input Field */
+#url-input {
+    width: 70%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    outline: none;
+}
+
+/* Scan Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #ffcc00;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #e6b800;
+}
+
+.result-container {
+    margin: 20px auto;
+    padding: 15px 20px;
+    width: 50%;
+    min-height: 150px;        /* increase initial height */
+    max-height: none;          /* remove max-height limit */
+    overflow-y: visible;       /* show all content without scroll */
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    white-space: normal;
+    text-align: left;          /* align text to left for better readability */
+}
+
+
+.result-container span {
+    display: flex;
+    justify-content: flex-start;   /* left-align key-value */
+    align-items: center;
+    gap: 10px;                     /* space between bullet, key, value */
+    padding: 4px 0;
+    font-size: 15px;
+}
+
+/* Add bullet before each check */
+.result-container span::before {
+    content: "•";                  /* bullet point */
+    color: #ffcc00;                /* bullet color */
+    margin-right: 5px;
+}
+
+/* Keep URLs in one line */
+.result-container span a {
+    color: inherit;
+    text-decoration: underline;
+    white-space: nowrap;           /* single line for long URLs */
+    overflow-wrap: anywhere;       /* only wrap if extremely long */
+}
+
+.result-container strong {
+    display: inline;       /* keeps it inline with container text */
+    white-space: nowrap;   /* prevent wrapping if you want one line */
+    margin-bottom: 5px;    /* optional space below */
+}
+
+
+
+/* Add space before first check */
+.result-container span:first-of-type {
+    margin-top: 15px;        /* this creates the vertical space */
+}
+
